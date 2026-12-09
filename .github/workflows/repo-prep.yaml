@@ -1,0 +1,46 @@
+
+name: Prepare Repository
+description: |
+  Checks out a repositiory, 
+  Installs node (version can be specified),
+  Installs dependencies (with caching).
+
+on:
+  workflow_call:
+    input:
+      node_version:
+        required: false
+        default: latest
+      secrets:
+        token:
+          required: true
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.token }}
+
+      - name: Setup Node (version ${{ node_version }})
+        uses: actions/setup-node@v7
+        with:
+          token: ${{ secrets.token }}
+          node-version: ${{ node_version }}
+        
+
+      - name: Cache Dependencies
+        uses: actions/cache@v4
+        with:
+          token: ${{ secrets.token }}            
+          path: ~/.npm
+          key: ${{ runner.os }}-node18-npm-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+              ${{ runner.os }}-node18-npm-
+
+      - name: Install Dependencies
+        run: npm install
