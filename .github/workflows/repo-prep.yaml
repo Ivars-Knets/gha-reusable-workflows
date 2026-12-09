@@ -10,7 +10,7 @@ on:
       token:
         required: true
     inputs:
-      node-version:
+      passed-node-version:
         type: string
         required: false
         default: latest
@@ -24,10 +24,10 @@ jobs:
         with:
           token: ${{ secrets.token }}
 
-      - name: Setup Node (version ${{ inputs.node-version }})
+      - name: Setup Node (version ${{ inputs.passed-node-version }})
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node-version }}
+          node-version: ${{ inputs.passed-node-version }}
 
       - name: Cache Dependencies
         uses: actions/cache@v4
