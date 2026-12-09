@@ -7,31 +7,29 @@ description: |
 
 on:
   workflow_call:
-    input:
+    secrets:
+      token:
+        required: true
+    inputs:
       node_version:
+        type: string
         required: false
         default: latest
-      secrets:
-        token:
-          required: true
 
 jobs:
   setup:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.token }}
 
-      - name: Setup Node (version ${{ node_version }})
+      - name: Setup Node (version ${{ inputs.node_version }})
         uses: actions/setup-node@v7
         with:
           token: ${{ secrets.token }}
-          node-version: ${{ node_version }}
-        
+          node-version: ${{ inputs.node_version }}
 
       - name: Cache Dependencies
         uses: actions/cache@v4
