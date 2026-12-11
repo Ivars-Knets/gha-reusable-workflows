@@ -21,14 +21,16 @@ runs:
         node-version: ${{ inputs.passed_node_version }}
 
     - name: Cache Dependencies
+      id: catch-step
       uses: actions/cache@v4
       with:           
-        path: ~/.npm
-        key: ${{ runner.os }}-node18-npm-${{ hashFiles('**/package-lock.json') }}
+        path: node_modules
+        key: ${{ runner.os }}-node${{ inputs.passed_node_version }}-npm-${{ hashFiles('**/package-lock.json') }}
         restore-keys: |
-            ${{ runner.os }}-node18-npm-
+            ${{ runner.os }}-node${{ inputs.passed_node_version }}-npm-
 
     - name: Install Dependencies
+      if: steps.cache-step.outputs.cache-hit != 'true'
       run: npm install
       shell: bash
       
